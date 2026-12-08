@@ -39,8 +39,10 @@ Both blocks are chamfered back along their bottom edges so the cutter never touc
 1. Stick double-sided carpet tape (or PSA sandpaper) on the strip's underside.
 2. Lay the stem flat on the router table and press jig 1 down on top of it, with the tenon in the
    pocket and the bottom block against the stem's lower end.
-3. Rout the outer edge, then the inner edge, feeding against the bit's rotation: start on the bottom
-   block, keep the bearing on the stem the whole way, and finish on the top block.
+3. Feed against the bit's rotation (right to left in front of the bit), keeping the bearing on the
+   stem the whole way:
+   - **outer edge:** start on the bottom block, finish on the top block.
+   - **inner edge:** start on the top block, finish on the bottom block.
 4. Take the stem off, turn it over, and do the other two edges with **jig 2**.
 
 ## Printing
