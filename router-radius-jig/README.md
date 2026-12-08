@@ -1,12 +1,41 @@
 # MELLO curved stem jigs
 
-Two 3D-printed jigs for the **upper (curved) stem** of the MELLO lamp, from the curve in
+Templates and 3D-printed jigs for the **upper (curved) stem** of the MELLO lamp, from the curve in
 `MELLO-CURVED-STEM-CUT-TEMPLATE.pdf` (Upper A's centreline):
 
 1. **Channel jig**, for a palm router: cuts the wire channel in each half before glue-up.
 2. **Roundover jig**, for the router table: rounds the four long edges after glue-up.
 
+0. **Cut template**: the half's outline, as a printed plate and as a 1:1 paper PDF.
+
 Each half is **23 mm wide × 11.5 mm thick**, so the glued stem is **23 × 23 mm**.
+
+---
+
+## 0. Cut template
+
+![cut template](cut_template.png)
+
+### Files (`print/cut_template/`)
+
+| File | What |
+| --- | --- |
+| `cut_template.3mf` / `.stl` / `.step` | 8 mm plate, the exact outline of one half (body and head tenon). Print flat, no supports. 93 × 183 mm. |
+| `MELLO-CURVED-STEM-CUT-TEMPLATE-23mm.pdf` | 1:1 paper version, halves A and B side by side, with the channel line. US Letter, print at 100 %, then check the 2 in bar. |
+
+### Using the printed template
+
+1. **Half A:** "A UP" side up. **Half B:** flip it over to "B UP". The halves are mirror images, so
+   one template does both.
+2. Trace around it onto the board. Mark the channel's line through the three small holes with an
+   awl; the channel cuts those marks away later.
+3. Bandsaw just outside the line.
+4. Stick the template to the rough part with double-sided tape and flush-trim on the router table
+   with a bearing-guided flush-trim bit, bearing on the template. Or sand to the line.
+5. The inside corners at the tenon shoulders come out with the bit's radius: square them with a
+   chisel or saw.
+
+Source: `src/cut_template.py` (plate), `src/cut_template_pdf.py` (PDF).
 
 Source: `src/groove_jig.py` and `src/curved_stem_jig.py` (build123d / text-to-cad). Every size is
 a named constant at the top of each file.
