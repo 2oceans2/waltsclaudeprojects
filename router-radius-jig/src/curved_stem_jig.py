@@ -32,8 +32,8 @@ from cad.build123d import memo
 DATA = Path(__file__).resolve().parent.parent / "data" / "stem_centerline.json"
 
 # --- the stem -----------------------------------------------------------------
-STEM_W = 22.6          # in-plane width of the curved stem (the user's figure)
-STEM_T = 17.2          # glued-up thickness: two 0.339 in halves
+STEM_W = 23.0          # in-plane width of the curved stem (measured)
+STEM_T = 23.0          # glued-up thickness: two 11.5 mm halves (measured)
 SHOULDER_X = 72.6      # tenon shoulder, along the stem's top run
 TENON_END_X = 89.6     # end of the head tenon
 TENON_Y_C = 171.0      # tenon centre (the stem's centreline on the top run)
@@ -47,7 +47,7 @@ BIT_R = 6.35           # roundover radius the blocks are relieved for (1/4 in)
 STRIP_T = 8.0          # clamp strip on top of the stem
 STRIP_INSET = 0.0      # strip is flush with the stem's edge
 TAPER = 3.0            # 45 degree flare from strip to fin (prints without supports)
-TOP_Z = 55.0           # top of the handle fin above the table
+TOP_Z = 62.0           # top of the handle fin above the table
 BLOCK_GAP = 1.0        # end blocks stop this far above the table: the strip clamps
 TOP_BLOCK_GAP = 2.5    # the top block stops higher, so the walls beside the tenon keep 1.5 mm under the relief
 LEAD_IN = 35.0         # bottom block length past the stem's end
