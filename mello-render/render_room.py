@@ -229,8 +229,8 @@ def terrazzo():
     m = principled("terrazzo", "#d8d5cf", 0.25, coat=0.25)
     t, n, l, b = nodes(m)
     tc = n.new("ShaderNodeTexCoord")
-    layers = [(120, "#262524", 0.16, 0.5), (95, "#6d6a66", 0.15, 0.45), (140, "#f6f4f0", 0.18, 0.5),
-              (75, "#b8a68e", 0.12, 0.3), (180, "#3c3a38", 0.15, 0.55), (60, "#8e8a84", 0.1, 0.25)]
+    layers = [(55, "#262524", 0.2, 0.55), (45, "#6d6a66", 0.2, 0.5), (70, "#f6f4f0", 0.2, 0.5),
+              (38, "#b8a68e", 0.15, 0.35), (90, "#3c3a38", 0.22, 0.6), (30, "#8e8a84", 0.12, 0.3)]
     prev = None
     for i, (sc, c, size, frac) in enumerate(layers):
         v = n.new("ShaderNodeTexVoronoi")
@@ -564,16 +564,16 @@ green = principled("green_limewash", "#1e5a37", 0.95)
 t, n, l, b = nodes(green)
 tc = n.new("ShaderNodeTexCoord")
 mp = n.new("ShaderNodeMapping")
-mp.inputs["Scale"].default_value = (1.0, 1.0, 3.5)   # brushing runs mostly horizontal
+mp.inputs["Scale"].default_value = (1.6, 1.0, 2.6)   # brushing runs mostly horizontal
 mp.inputs["Rotation"].default_value = (0, math.radians(20), 0)
 l.new(tc.outputs["Object"], mp.inputs["Vector"])
 clouds = n.new("ShaderNodeTexNoise")
 clouds.inputs["Scale"].default_value = 2.2
 clouds.inputs["Detail"].default_value = 10
-clouds.inputs["Roughness"].default_value = 0.62
-clouds.inputs["Distortion"].default_value = 0.6
+clouds.inputs["Roughness"].default_value = 0.7
+clouds.inputs["Distortion"].default_value = 0.0
 l.new(mp.outputs["Vector"], clouds.inputs["Vector"])
-gr = ramp_node(n, [(0.3, "#0d3a22"), (0.5, "#1b5a35"), (0.66, "#2e7a4b"), (0.8, "#4f9a68")])
+gr = ramp_node(n, [(0.32, "#0b3320"), (0.5, "#164e2f"), (0.62, "#226840"), (0.78, "#3c8a58")])
 l.new(clouds.outputs["Fac"], gr.inputs["Fac"])
 l.new(gr.outputs["Color"], b.inputs["Base Color"])
 gb = n.new("ShaderNodeBump")
@@ -621,7 +621,7 @@ for x in (-2.4, -1.2, -0.1, 0.8, 1.6):
     can = cyl("track_spot", 0.035, 0.12, (x, 0.75, ROOM_H - 0.11), black_metal, verts=24)
     can.rotation_euler = (math.radians(-35), 0, 0)
     sl = bpy.data.lights.new("track_light", "SPOT")
-    sl.energy = 55
+    sl.energy = 30
     sl.spot_size = math.radians(42)
     sl.spot_blend = 0.6
     sl.shadow_soft_size = 0.03
@@ -676,12 +676,12 @@ glow = bpy.data.materials.new("outside_glow")
 glow.use_nodes = True
 t, n, l, b = nodes(glow)
 b.inputs["Base Color"].default_value = (*srgb("#cfe3c8"), 1)
-b.inputs["Emission Color"].default_value = (*srgb("#eef4e8"), 1)
-b.inputs["Emission Strength"].default_value = 2.5
+b.inputs["Emission Color"].default_value = (*srgb("#bcd6b0"), 1)
+b.inputs["Emission Strength"].default_value = 0.55
 plane("outside", 2.4, 2.6, ((BB_X0 + BB_X1) / 2, WALL_Y + 1.2, 1.2), glow)
 outside = bpy.data.lights.new("outside_light", "AREA")
 outside.size = 1.6
-outside.energy = 500
+outside.energy = 150
 outside.color = srgb("#fff4e4")
 ol = obj("outside_light", outside, None, ((BB_X0 + BB_X1) / 2 + 0.6, WALL_Y + 1.0, 2.4))
 ol.rotation_euler = (Vector((-2.2, 0.6, FZ)) - ol.location).to_track_quat("-Z", "Y").to_euler()
@@ -1102,19 +1102,19 @@ scene.world = world
 world.use_nodes = True
 bg = world.node_tree.nodes["Background"]
 bg.inputs["Color"].default_value = (*srgb("#dfe8f0"), 1)
-bg.inputs["Strength"].default_value = 0.6
+bg.inputs["Strength"].default_value = 0.2
 
 for x in (-1.8, 1.4):   # daylight from big windows behind the camera
     day = bpy.data.lights.new("window", "AREA")
     day.shape = "RECTANGLE"
     day.size, day.size_y = 2.6, 2.0
-    day.energy = 700
+    day.energy = 160
     day.color = srgb("#f4f7fb")
     d = obj("window", day, None, (x, -4.6, 1.7))
     d.rotation_euler = (Vector((x * 0.3, 1.0, 1.0)) - d.location).to_track_quat("-Z", "Y").to_euler()
 bounce = bpy.data.lights.new("ceiling_bounce", "AREA")
 bounce.size = 4.0
-bounce.energy = 250
+bounce.energy = 40
 bounce.color = srgb("#fffaf2")
 obj("ceiling_bounce", bounce, None, (0, 0.2, ROOM_H - 0.05))
 
@@ -1151,8 +1151,8 @@ def camera(name, loc, target, lens, fstop=5.6):
 
 only = [a for a in sys.argv[1:] if a in ("wide", "lamp")]
 shots = {
-    "wide": (camera("cam_wide", (0.05, -4.1, 1.28), (-0.1, 1.6, 1.22), 24, 8.0), (1920, 1280)),
-    "lamp": (camera("cam_lamp", (-2.05, -0.95, 1.1), (-0.85, 1.25, 1.45), 35, 2.8), (1200, 1500)),
+    "wide": (camera("cam_wide", (0.0, -2.95, 1.25), (-0.15, 1.6, 1.15), 26, 8.0), (1920, 1280)),
+    "lamp": (camera("cam_lamp", (-2.45, -1.55, 1.05), (-0.8, 1.2, 1.2), 32, 4.0), (1200, 1500)),
 }
 OUT = HERE / "renders"
 OUT.mkdir(exist_ok=True)
