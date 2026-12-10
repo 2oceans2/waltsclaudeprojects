@@ -53,30 +53,52 @@ def nodes(m):
     return t, t.nodes, t.links, t.nodes["Principled BSDF"]
 
 
-def wood(name, light, dark, scale=6.0, rough=0.45, coat=0.3, axis="Z"):
-    """Wood grain: stretched noise driving a two-tone ramp, with a little bump."""
+def wood(name, light, dark, scale=6.0, rough=0.4, coat=0.3, axis="Z"):
+    """Wood: fine streaky grain along the length over a broad figure, with the gloss
+    of an oiled finish varying with the grain."""
     m = principled(name, light, rough, coat=coat)
     t, n, l, b = nodes(m)
+    b.inputs["Coat Roughness"].default_value = 0.12
     tc = n.new("ShaderNodeTexCoord")
     mp = n.new("ShaderNodeMapping")
-    sx = {"X": (0.08, 1, 1), "Y": (1, 0.08, 1), "Z": (1, 1, 0.08)}[axis]
-    mp.inputs["Scale"].default_value = sx
-    wv = n.new("ShaderNodeTexWave")
-    wv.wave_type = "RINGS"
-    wv.inputs["Scale"].default_value = scale
-    wv.inputs["Distortion"].default_value = 6
-    wv.inputs["Detail"].default_value = 3
+    k = 0.04
+    mp.inputs["Scale"].default_value = {"X": (k, 1, 1), "Y": (1, k, 1), "Z": (1, 1, k)}[axis]
+    l.new(tc.outputs["Object"], mp.inputs["Vector"])
+    streak = n.new("ShaderNodeTexNoise")
+    streak.inputs["Scale"].default_value = scale * 6
+    streak.inputs["Detail"].default_value = 12
+    streak.inputs["Roughness"].default_value = 0.65
+    figure = n.new("ShaderNodeTexWave")
+    figure.wave_type = "RINGS"
+    figure.inputs["Scale"].default_value = scale * 0.6
+    figure.inputs["Distortion"].default_value = 9
+    figure.inputs["Detail"].default_value = 4
+    for tex in (streak, figure):
+        l.new(mp.outputs["Vector"], tex.inputs["Vector"])
+    mix = n.new("ShaderNodeMath")
+    mix.operation = "MULTIPLY_ADD"
+    mix.inputs[1].default_value = 0.55
+    l.new(streak.outputs["Fac"], mix.inputs[0])
+    fig = n.new("ShaderNodeMath")
+    fig.operation = "MULTIPLY"
+    fig.inputs[1].default_value = 0.45
+    l.new(figure.outputs["Fac"], fig.inputs[0])
+    l.new(fig.outputs[0], mix.inputs[2])
     ramp = n.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].color = (*srgb(dark), 1)
+    ramp.color_ramp.elements[0].position = 0.3
     ramp.color_ramp.elements[1].color = (*srgb(light), 1)
-    ramp.color_ramp.elements[0].position = 0.25
-    l.new(tc.outputs["Object"], mp.inputs["Vector"])
-    l.new(mp.outputs["Vector"], wv.inputs["Vector"])
-    l.new(wv.outputs["Fac"], ramp.inputs["Fac"])
+    ramp.color_ramp.elements[1].position = 0.7
+    l.new(mix.outputs[0], ramp.inputs["Fac"])
     l.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    rr = n.new("ShaderNodeMapRange")
+    rr.inputs["To Min"].default_value = rough + 0.12
+    rr.inputs["To Max"].default_value = rough - 0.08
+    l.new(mix.outputs[0], rr.inputs["Value"])
+    l.new(rr.outputs["Result"], b.inputs["Roughness"])
     bump = n.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.05
-    l.new(wv.outputs["Fac"], bump.inputs["Height"])
+    bump.inputs["Strength"].default_value = 0.04
+    l.new(streak.outputs["Fac"], bump.inputs["Height"])
     l.new(bump.outputs["Normal"], b.inputs["Normal"])
     return m
 
@@ -100,6 +122,41 @@ def speckled(name, color, rough, bump_strength, scale, var=0.08):
     bump = n.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = bump_strength
     l.new(pores.outputs["Distance"], bump.inputs["Height"])
+    l.new(bump.outputs["Normal"], b.inputs["Normal"])
+    rr = n.new("ShaderNodeMapRange")
+    rr.inputs["To Min"].default_value = rough - 0.08
+    rr.inputs["To Max"].default_value = min(1, rough + 0.08)
+    l.new(nz.outputs["Fac"], rr.inputs["Value"])
+    l.new(rr.outputs["Result"], b.inputs["Roughness"])
+    return m
+
+
+def fabric(name, color, scale=900):
+    """Woven linen: sheen, full roughness and a fine weave bump."""
+    m = principled(name, color, 1.0)
+    t, n, l, b = nodes(m)
+    b.inputs["Sheen Weight"].default_value = 0.6
+    b.inputs["Sheen Tint"].default_value = (*srgb(color), 1)
+    wv1 = n.new("ShaderNodeTexWave")
+    wv1.bands_direction = "X"
+    wv2 = n.new("ShaderNodeTexWave")
+    wv2.bands_direction = "Y"
+    add = n.new("ShaderNodeMath")
+    for w in (wv1, wv2):
+        w.inputs["Scale"].default_value = scale
+        l.new(w.outputs["Fac"], add.inputs[0 if w is wv1 else 1])
+    nz = n.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 8
+    mix = n.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    c = srgb(color)
+    mix.inputs[6].default_value = (*[x * 0.85 for x in c], 1)
+    mix.inputs[7].default_value = (*c, 1)
+    l.new(nz.outputs["Fac"], mix.inputs[0])
+    l.new(mix.outputs[2], b.inputs["Base Color"])
+    bump = n.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.25
+    l.new(add.outputs[0], bump.inputs["Height"])
     l.new(bump.outputs["Normal"], b.inputs["Normal"])
     return m
 
@@ -146,6 +203,20 @@ def terrazzo():
         mix.inputs[7].default_value = (*srgb(c), 1)
         prev = mix.outputs[2]
     l.new(prev, b.inputs["Base Color"])
+    nz = n.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 3
+    nz.inputs["Detail"].default_value = 6
+    rr = n.new("ShaderNodeMapRange")
+    rr.inputs["To Min"].default_value = 0.12
+    rr.inputs["To Max"].default_value = 0.32
+    l.new(nz.outputs["Fac"], rr.inputs["Value"])
+    l.new(rr.outputs["Result"], b.inputs["Roughness"])
+    fine = n.new("ShaderNodeTexNoise")
+    fine.inputs["Scale"].default_value = 400
+    bump = n.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.02
+    l.new(fine.outputs["Fac"], bump.inputs["Height"])
+    l.new(bump.outputs["Normal"], b.inputs["Normal"])
     return m
 
 
@@ -158,7 +229,7 @@ def obj(name, mesh_or_none, mat=None, loc=(0, 0, 0)):
     return o
 
 
-def box(name, size, loc, mat, bevel=0.0):
+def box(name, size, loc, mat, bevel=None, soft=False):
     me = bpy.data.meshes.new(name)
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
@@ -166,10 +237,17 @@ def box(name, size, loc, mat, bevel=0.0):
     bm.to_mesh(me)
     bm.free()
     o = obj(name, me, mat, loc)
-    if bevel:
-        mod = o.modifiers.new("bevel", "BEVEL")
-        mod.width = bevel
-        mod.segments = 3
+    if bevel is None:
+        bevel = min(0.003, min(size) / 4)
+    for p in me.polygons:
+        p.use_smooth = True
+    mod = o.modifiers.new("bevel", "BEVEL")
+    mod.width = bevel
+    mod.segments = 4 if soft else 2
+    mod.harden_normals = not soft
+    if soft:
+        sub = o.modifiers.new("soft", "SUBSURF")
+        sub.levels = sub.render_levels = 2
     return o
 
 
@@ -214,17 +292,17 @@ def tube(name, pts, r, mat):
 # lamp parts are modelled in prototype mm, so their textures are scaled for mm
 concrete = speckled("concrete", "#a39f96", 0.82, 0.25, 0.04)
 concrete_head = speckled("concrete_head", "#aca89f", 0.78, 0.25, 0.04)
-stem_wood = wood("stem_walnut", "#70472b", "#4e301b", scale=0.05, axis="Z", coat=0.35)
+stem_wood = wood("stem_walnut", "#63432c", "#2f1d11", scale=0.018, rough=0.5, axis="Z", coat=0.15)
 
 mask = bpy.data.materials.new("mask_frosted_pla")
 mask.use_nodes = True
 t, n, l, b = nodes(mask)
 b.inputs["Base Color"].default_value = (*srgb("#fff3dc"), 1)
 b.inputs["Roughness"].default_value = 0.45
-b.inputs["Transmission Weight"].default_value = 0.6
-b.inputs["Subsurface Weight"].default_value = 0.4
+b.inputs["Transmission Weight"].default_value = 0.85
+b.inputs["Subsurface Weight"].default_value = 0.2
 b.inputs["Emission Color"].default_value = (*srgb("#ffc98a"), 1)
-b.inputs["Emission Strength"].default_value = 0.7
+b.inputs["Emission Strength"].default_value = 0.25
 
 lamp = bpy.data.objects.new("MELLO", None)
 col.objects.link(lamp)
@@ -276,6 +354,14 @@ cob_o = obj("cob", cob)
 cob_o.parent = lamp
 cob_o.location = (bowl_cx, 0, CL_Z - 10 - 38)
 cob_o.scale = (1 / S, 1 / S, 1 / S)
+inner = bpy.data.lights.new("cob_inner", "POINT")
+inner.shadow_soft_size = 0.03
+inner.energy = 25
+inner.color = srgb("#ffc184")
+io = obj("cob_inner", inner)
+io.parent = lamp
+io.location = (bowl_cx, 0, CL_Z - 10 - 12)
+io.scale = (1 / S, 1 / S, 1 / S)
 
 # ------------------------------------------------------------------ the room --
 floor_m = terrazzo()
@@ -288,6 +374,11 @@ teal = principled("louvre_teal", "#2f6f6a", 0.5, coat=0.2)
 FL_X, FL_Y = 7.0, 6.0
 box("floor", (FL_X, FL_Y, 0.04), (0.3, 0.2, -0.02), floor_m)
 ROOM_H = 3.1
+brass_strip = principled("brass_strip", "#b8955a", 0.35, metal=1.0)
+for i in range(-3, 4):
+    box("divider_x", (0.004, FL_Y, 0.002), (0.3 + i * 1.2, 0.2, 0.0005), brass_strip, bevel=0.0005)
+for j in range(-2, 3):
+    box("divider_y", (FL_X, 0.004, 0.002), (0.3, 0.2 + j * 1.2, 0.0005), brass_strip, bevel=0.0005)
 WALL_Y = 2.1   # back wall face
 SCREEN_X = -2.4  # breeze-block screen on the left
 
@@ -378,7 +469,7 @@ inv.inputs[0].default_value = 1
 l.new(thr.outputs[0], inv.inputs[1])
 l.new(inv.outputs[0], b.inputs["Alpha"])
 
-cushion = principled("cushion_linen", "#e0b15b", 0.85)  # mustard linen
+cushion = fabric("cushion_linen", "#c9a067", scale=1400)  # mustard linen
 
 
 def lounge_chair(at, yaw):
@@ -397,14 +488,14 @@ def lounge_chair(at, yaw):
         parts.append(box("arm", (0.07, D * 0.95, 0.03), (x, -0.02, 0.62), mahogany, bevel=0.01))
         parts.append(box("rail", (0.04, D * 0.85, 0.05), (x, 0.0, 0.3), mahogany, bevel=0.01))
     parts.append(box("seat_cane", (W - 0.04, D * 0.78, 0.02), (0, -0.02, 0.33), cane))
-    parts.append(box("seat_cushion", (W - 0.08, D * 0.72, 0.1), (0, -0.04, 0.4), cushion, bevel=0.035))
+    parts.append(box("seat_cushion", (W - 0.08, D * 0.72, 0.11), (0, -0.04, 0.405), cushion, bevel=0.04, soft=True))
     back = box("back_cane", (W - 0.04, 0.02, 0.55), (0, D / 2 - 0.02, 0.62), cane)
     back.rotation_euler = (math.radians(-18), 0, 0)
     parts.append(back)
     bf = box("back_frame", (W, 0.04, 0.05), (0, D / 2 + 0.07, 0.88), mahogany, bevel=0.01)
     bf.rotation_euler = (math.radians(-18), 0, 0)
     parts.append(bf)
-    pillow = box("pillow", (W * 0.7, 0.12, 0.32), (0, D / 2 - 0.12, 0.62), cushion, bevel=0.05)
+    pillow = box("pillow", (W * 0.7, 0.12, 0.32), (0, D / 2 - 0.12, 0.62), cushion, bevel=0.055, soft=True)
     pillow.rotation_euler = (math.radians(-18), 0, 0)
     parts.append(pillow)
     for p in parts:
@@ -451,7 +542,7 @@ box("art_frame", (0.95, 0.03, 0.7), (-1.25, WALL_Y - 0.02, 1.75), mahogany)
 box("art", (0.85, 0.01, 0.6), (-1.25, WALL_Y - 0.04, 1.75), art)
 
 # round sisal rug and a low side table
-sisal = principled("sisal", "#c8ad84", 0.95)
+sisal = fabric("sisal", "#c8ad84", scale=300)
 t, n, l, b = nodes(sisal)
 wv = n.new("ShaderNodeTexWave")
 wv.wave_type = "RINGS"
@@ -474,10 +565,54 @@ box("table_book", (0.22, 0.16, 0.03), (-0.67, -0.32, 0.512), principled("book_r"
 
 # plants: a terracotta pot with broad leaves, in the corner by the screen
 terracotta = principled("terracotta", "#b5603c", 0.85)
-leaf = principled("leaf", "#2f5d34", 0.45, coat=0.2)
+leaf = principled("leaf", "#2c5a2e", 0.4, coat=0.3)
 t, n, l, b = nodes(leaf)
-b.inputs["Subsurface Weight"].default_value = 0.2
-b.inputs["Transmission Weight"].default_value = 0.1
+b.inputs["Subsurface Weight"].default_value = 0.15
+b.inputs["Transmission Weight"].default_value = 0.08
+tc = n.new("ShaderNodeTexCoord")
+veins = n.new("ShaderNodeTexWave")
+veins.bands_direction = "X"
+veins.inputs["Scale"].default_value = 30
+veins.inputs["Distortion"].default_value = 1.5
+vr = n.new("ShaderNodeValToRGB")
+vr.color_ramp.elements[0].color = (*srgb("#244a26"), 1)
+vr.color_ramp.elements[1].color = (*srgb("#3d6e3a"), 1)
+l.new(tc.outputs["UV"], veins.inputs["Vector"])
+l.new(veins.outputs["Fac"], vr.inputs["Fac"])
+l.new(vr.outputs["Color"], b.inputs["Base Color"])
+vb = n.new("ShaderNodeBump")
+vb.inputs["Strength"].default_value = 0.15
+l.new(veins.outputs["Fac"], vb.inputs["Height"])
+l.new(vb.outputs["Normal"], b.inputs["Normal"])
+
+
+def leaf_mesh(L, W, droop=0.25, fold=0.18, nu=24, nv=6):
+    """A lanceolate leaf along +X: width ~ sin(pi t)^0.7, midrib fold and a droop."""
+    me = bpy.data.meshes.new("leaf")
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new()
+    grid = []
+    for i in range(nu + 1):
+        t_ = i / nu
+        w = W * math.sin(math.pi * min(t_, 0.999)) ** 0.7 * (1 - 0.25 * t_)
+        row = []
+        for j in range(nv + 1):
+            v = j / nv * 2 - 1
+            x = L * t_
+            y = v * w / 2
+            z = abs(v) * w * fold - droop * L * t_ ** 2
+            row.append(bm.verts.new((x, y, z)))
+        grid.append(row)
+    for i in range(nu):
+        for j in range(nv):
+            f = bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
+            for lp, (a, c) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))):
+                lp[uv].uv = (a / nu, c / nv)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
 
 
 def plant(at, n_leaves=9, h=1.3, seed=1):
@@ -487,26 +622,20 @@ def plant(at, n_leaves=9, h=1.3, seed=1):
     cyl("soil", 0.28, 0.01, (at[0], at[1], 0.41), principled("soil", "#2d2118", 1.0))
     for i in range(n_leaves):
         a = 2 * math.pi * i / n_leaves + rnd.uniform(-0.3, 0.3)
-        tilt = math.radians(rnd.uniform(35, 65))
+        tilt = math.radians(rnd.uniform(15, 55))
         L = h * rnd.uniform(0.6, 1.0)
         tip = Vector((math.sin(tilt) * math.cos(a), math.sin(tilt) * math.sin(a), math.cos(tilt))) * L
         base_ = Vector((at[0], at[1], 0.42))
-        tube("plant_stalk", [base_, base_ + tip * 0.7], 0.008, leaf)
-        me = bpy.data.meshes.new("leaf")
-        bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=8, radius=1)
-        bmesh.ops.scale(bm, vec=(0.36 * L, 0.1 * L, 0.006), verts=bm.verts)
-        bm.to_mesh(me)
-        bm.free()
-        for p in me.polygons:
-            p.use_smooth = True
-        lf = obj("leaf", me, leaf, base_ + tip * 0.95)
-        droop = Vector((tip.x, tip.y, tip.z * 0.4))
-        lf.rotation_euler = droop.to_track_quat("X", "Z").to_euler()
+        tube("plant_stalk", [base_, base_ + tip * 0.62], 0.007, leaf)
+        me = leaf_mesh(0.55 * L, 0.17 * L, droop=rnd.uniform(0.15, 0.4))
+        lf = obj("leaf", me, leaf, base_ + tip * 0.6)
+        d = Vector((tip.x, tip.y, tip.z * 0.55))
+        lf.rotation_euler = d.to_track_quat("X", "Z").to_euler()
+        lf.rotation_euler.rotate_axis("X", rnd.uniform(-0.5, 0.5))
 
 
-plant((-1.95, 1.55), seed=3)
-plant((2.35, 1.5), n_leaves=7, h=1.0, seed=8)
+plant((-1.95, 1.55), n_leaves=12, seed=3)
+plant((2.35, 1.5), n_leaves=10, h=1.1, seed=8)
 
 # outside: garden ground and a backdrop of foliage beyond the louvres and the screen
 garden = principled("garden", "#4a6b3a", 0.9)
@@ -515,27 +644,42 @@ foliage = bpy.data.materials.new("foliage")
 foliage.use_nodes = True
 t, n, l, b = nodes(foliage)
 vz = n.new("ShaderNodeTexVoronoi")
-vz.inputs["Scale"].default_value = 3.5
+vz.inputs["Scale"].default_value = 14
+fb = n.new("ShaderNodeBump")
+fb.inputs["Strength"].default_value = 0.8
+l.new(vz.outputs["Distance"], fb.inputs["Height"])
+l.new(fb.outputs["Normal"], b.inputs["Normal"])
 rm = n.new("ShaderNodeValToRGB")
 rm.color_ramp.elements[0].color = (*srgb("#1f3d22"), 1)
 rm.color_ramp.elements[1].color = (*srgb("#7ea35a"), 1)
 l.new(vz.outputs["Distance"], rm.inputs["Fac"])
 l.new(rm.outputs["Color"], b.inputs["Base Color"])
 b.inputs["Roughness"].default_value = 0.7
-bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1)
-bush_mesh = bpy.context.active_object.data
-bpy.data.objects.remove(bpy.context.active_object)
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=1)
+bush_src = bpy.context.active_object
+tex = bpy.data.textures.new("canopy", "CLOUDS")
+tex.noise_scale = 0.18
+tex.noise_depth = 4
+dsp = bush_src.modifiers.new("lumps", "DISPLACE")
+dsp.texture = tex
+dsp.strength = 0.45
+bpy.context.view_layer.objects.active = bush_src
+bpy.ops.object.modifier_apply(modifier="lumps")
+bush_mesh = bush_src.data
+bpy.data.objects.remove(bush_src)
+for p in bush_mesh.polygons:
+    p.use_smooth = True
 bush_mesh.materials.append(foliage)
 import random
 rr = random.Random(5)
 for i in range(26):
     side = i % 2
     if side:   # behind the back wall
-        p = (rr.uniform(-2, 4), rr.uniform(3.2, 6), rr.uniform(0.3, 2.5))
+        p = (rr.uniform(-2, 4), rr.uniform(4.6, 7.5), rr.uniform(0.3, 2.5))
     else:      # beyond the screen, kept low so the sun still reaches the blocks
-        p = (rr.uniform(-7, -3.6), rr.uniform(-3, 4), rr.uniform(-0.6, 0.0))
+        p = (rr.uniform(-8, -4.4), rr.uniform(-3, 4), rr.uniform(-0.6, 0.0))
     b_ = obj("bush", bush_mesh, None, p)
-    s = rr.uniform(0.7, 1.6)
+    s = rr.uniform(0.7, 1.25)
     b_.scale = (s, s, s * rr.uniform(0.8, 1.4))
 
 # ------------------------------------------------------------------ lighting --
@@ -543,8 +687,20 @@ world = bpy.data.worlds.new("sky")
 scene.world = world
 world.use_nodes = True
 bg = world.node_tree.nodes["Background"]
-bg.inputs["Color"].default_value = (*srgb("#bcd2e6"), 1)
-bg.inputs["Strength"].default_value = 0.45
+sky = world.node_tree.nodes.new("ShaderNodeTexSky")
+for kind in ("MULTIPLE_SCATTERING", "SINGLE_SCATTERING", "NISHITA", "HOSEK_WILKIE"):
+    try:
+        sky.sky_type = kind
+        break
+    except TypeError:
+        continue
+if hasattr(sky, "sun_disc"):
+    sky.sun_disc = False
+if hasattr(sky, "sun_elevation"):
+    sky.sun_elevation = math.radians(30)
+    sky.sun_rotation = math.radians(170)
+world.node_tree.links.new(sky.outputs["Color"], bg.inputs["Color"])
+bg.inputs["Strength"].default_value = 0.12
 
 # late-afternoon sun, low from the garden side, raking through the breeze blocks
 sun = bpy.data.lights.new("sun", "SUN")
@@ -566,20 +722,28 @@ fo.rotation_euler = (math.radians(-90), 0, 0)
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
 scene.render.compositor_device = "CPU"
-scene.cycles.samples = 24 if DRAFT else 128
+scene.cycles.samples = 32 if DRAFT else 320
+scene.cycles.adaptive_threshold = 0.02 if DRAFT else 0.008
 scene.cycles.use_denoising = True
-scene.cycles.max_bounces = 6
+scene.cycles.max_bounces = 12
+scene.cycles.diffuse_bounces = 6
+scene.cycles.glossy_bounces = 6
+scene.cycles.transmission_bounces = 10
+scene.cycles.transparent_max_bounces = 16
+scene.cycles.sample_clamp_indirect = 8
+scene.cycles.blur_glossy = 0.5
+scene.view_settings.exposure = 0.1
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
 scene.render.resolution_x = 960 if DRAFT else 1920
 scene.render.resolution_y = 600 if DRAFT else 1200
 
 
-def camera(name, loc, target, lens):
+def camera(name, loc, target, lens, fstop=4.0):
     cam = bpy.data.cameras.new(name)
     cam.lens = lens
     cam.dof.use_dof = True
-    cam.dof.aperture_fstop = 4.0
+    cam.dof.aperture_fstop = fstop
     o = obj(name, cam, None, loc)
     d = Vector(target) - Vector(loc)
     o.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
@@ -589,7 +753,7 @@ def camera(name, loc, target, lens):
 
 shots = {
     "wide": (camera("cam_wide", (2.55, -3.35, 1.35), (-0.35, 0.6, 1.05), 26), (1920, 1200)),
-    "lamp": (camera("cam_lamp", (-0.55, -1.75, 1.1), (0.75, 0.6, 1.08), 33), (1200, 1500)),
+    "lamp": (camera("cam_lamp", (-0.55, -1.75, 1.1), (0.75, 0.6, 1.08), 33, 2.8), (1200, 1500)),
 }
 OUT = HERE / "renders"
 OUT.mkdir(exist_ok=True)
