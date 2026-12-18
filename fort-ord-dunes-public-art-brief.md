@@ -8,6 +8,44 @@ Sources:
 
 ---
 
+## 0. Commission scope (update from the proposal, Site 1)
+
+| | |
+|---|---|
+| **Title** | "Double Victory & Integrated Horizons Beacon" |
+| **Phase** | Priority phase. **Complete by July 2027.** |
+| **Deliverable** | **One permanent coastal sculptural installation near the new campground** |
+| **Honors** | (1) **Buffalo Soldiers**, (2) the WWII **18th Amphibious Armored Group, the "Saltwater Cowboys,"** (3) **Executive Order 9981**, (4) **Seaside Black civic pioneers** such as **Helen Rucker** and **Ruthie Watts** |
+| **Materials** | Coastal-grade brass, stainless steel, weather-resistant architectural finishes |
+| **Process** | Reparative Co-Design Assemblies aimed at an **active Black veteran stakeholder audience**, honoring military heritage, civil-rights leadership and veterans' lived experience |
+
+### How much source material each honoree has
+
+| Honoree | What the sources give you | Gap |
+|---|---|---|
+| **Buffalo Soldiers** | *Paper*: posted to the Presidio of Monterey from 1902. The all-Black 9th Cavalry camped outside the Presidio because it was barred from white quarters, and helped rescue Chinese families during the **1906 Pacific Grove Chinatown fire**. A Black Presidio soldier escaped a lynching in 1907. | Good story, but it took place at the Presidio and Pacific Grove, before Fort Ord existed. The artwork will need to explain the link to Fort Ord. |
+| **Saltwater Cowboys** | *Outline* III.C only: the 18th Amphibious Armored Group trained here in seaborne operations that led to D-Day, June 1944. | **Thinnest.** One sentence, not in the Paper. Ask the curator for unit records, imagery and any veterans or descendants. The unit's composition (Black or integrated) isn't stated, so confirm it before presenting the unit as part of the Black history. |
+| **EO 9981** | *Outline* IV; *Paper*: Truman, 1948; pressure from A. Philip Randolph, the NAACP and the National Urban League; "rank, not race"; Carl Williams at the base pool; Pearl Carey; Korea as the first integrated war. | Strong. The "among the first bases to desegregate" claim needs checking (§7). |
+| **Rucker & Watts** | *Outline* VII; *Paper* on Rucker: came with Sgt. James Rucker, librarian and teacher, recruited by Dr. Charlie Mae Knight, school board, city council. Watts: NAACP president, The Links, Inc. | **Rucker's offices and Watts's dates differ between the two documents** (§7). These names will probably be engraved, so confirm with the families and the curator. The paper names other possible "pioneers": Pearl Carey, Homer Spann, Jack Simon, Charlie Mae Knight, Geraldine Niblett, Sherman Smith. |
+
+### Implications of the brief
+
+- **"Integrated Horizons" fits the site.** The base faced the ocean, troops shipped out across the Pacific, and the "horizon" can stand for integration as a future that was still out of reach. A ring or arc of the four honorees around a shared horizon line would read clearly from the campground.
+- **"Beacon" probably means light, which needs care:**
+  - Night lighting on a **dune coast next to a campground** may conflict with dark-sky rules and campers' sleep. It may also affect **dune wildlife, including nesting western snowy plover** (confirm with the park's General Plan and biologists).
+  - It may also need **Coastal Commission** review.
+  - Alternatives that avoid much of that risk: a beacon made by daylight (reflective brass catching the low sun), a low and shielded glow, or a beacon as a landmark on the horizon.
+- **Materials in salt spray and blowing sand:**
+  - Ordinary brass corrodes in salt air. It dezincifies (loses its zinc and turns porous). Specify a marine grade: **naval brass or silicon bronze**.
+  - Use **316/316L stainless**, not 304.
+  - **Isolate brass and bronze from stainless** at every joint. In salt air the two metals corrode each other (galvanic corrosion).
+  - Expect **sand abrasion** at grade. Keep engraved names above the sand-blast zone or recess them.
+  - Plan for patina: either let it develop or seal and maintain the surface. Put whichever you choose in the maintenance plan.
+- **Unknowns about the site:** where exactly the campground is, how far back from the eroding bluff the piece must sit, foundations in shifting dune sand, whether the ground was cleared of **munitions** (it was a former range), and dune-habitat buffers. Get the site plan and the geotechnical report early. A July 2027 finish leaves little time for permits.
+- **The engagement process can shape the form.** Black veterans' own stories, through oral-history audio, QR codes, or names and units they contribute, could be built into the piece. That would make the co-design visible in the finished work, not just a step in the process.
+
+---
+
 ## 1. The project in one paragraph
 
 Fort Ord Dunes State Park sits on the coastal dunes of the former Fort Ord Army base on Monterey Bay. About 1.5 million soldiers trained there between its founding and its closure in 1994. The interpretation plan centers the story of **African Americans in the military and the Black community they built next door in Seaside.** The story runs from segregated units and the WWII "Double Victory" campaign, through Truman's 1948 desegregation order and the Korean and Vietnam Wars, to Seaside's rise as a city where Black veterans and military spouses held real civic power decades before most of America allowed it. The paper sums up the arc: the military became "the first institution in society to force integration," and Seaside mirrored the integrated base next door.
