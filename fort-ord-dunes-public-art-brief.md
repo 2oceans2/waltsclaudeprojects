@@ -237,7 +237,6 @@ These are not recommendations.
 - **Seven families to a city.** Niblett's "seven Black families" in 1939 growing into a city governed by its Black residents. A growth or accumulation form.
 
 ---
----
 
 ## 10. Concept direction: an interpretive gateway or space of repose
 
