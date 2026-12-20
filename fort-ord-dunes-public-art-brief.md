@@ -46,6 +46,90 @@ Sources:
 
 ---
 
+## 0b. Update: the master checklist and the site visit
+
+Sources: **FO MASTER CHECKLIST V2.xlsx**, the curator's list of images and objects (V2, 1/20/25), and the photos from the site walk.
+
+### The interpretive route: eight stations
+The checklist organizes the interpretation plan by **physical stations** along the park. The sculpture will sit inside this sequence, so it should work with it:
+
+| # | Station (location) | Chapter | Honoree it covers |
+|---|---|---|---|
+| 1 | **Entrance, lower level** | African Americans in the military (Buffalo Soldiers, 1920s base) | **Buffalo Soldiers** |
+| 2 | **Entrance, upper level** | WWII mass mobilization (1941 construction, barracks, 7th Division) | |
+| 3 | **Beach Trail** | WWII, Double V, **Saltwater Cowboys**, D-Day | **Saltwater Cowboys** |
+| 4 | **Hiking Trail** | Korea and **Executive Order 9981** | **EO 9981** |
+| 5 | **Firing Range 8** | Life of a soldier | |
+| 6 | **Hiking Trail** | Vietnam (Hendrix) | |
+| 7 | **Tunnel entrance panel** (a bunker) | **Seaside** civic pioneers | **Rucker & Watts** |
+| 8 | **Visitor Center** | **Stilwell Hall** | |
+
+The four honorees in the commission come from stations 1, 3, 4 and 7. The sculpture works as the **synthesis point** that gathers threads spread across the route. Ask where the campground sits relative to these stations, and whether the sculpture is meant to start the route, end it, or stand apart from it.
+
+### New primary material in the checklist
+
+**Dates that pair well:**
+- **Executive Order 9981 was signed July 26, 1948.**
+- **Five days later, on July 31, 1948,** the mayors of Monterey, Pacific Grove and Carmel telegraphed Senator William Knowland that the region could not take Black troops "without a serious threat of racial conflict." The source is the Seaside History Archive and McNaughton.
+- Federal order on one side, local resistance on the other, five days apart. That pairing is ready-made for a two-sided form.
+
+**Oral history of 1st Sgt. Willie B. Smith**, recorded by Matt C. Bischoff, Historian III, Monterey District, California State Parks. Audio excerpts:
+- *"Soldier, where'd you take your basic training?" "Fort Ord."*
+- *"Everyone went through the same thing. Draftee or volunteer, it didn't make any difference."*
+- *"Let's try it out at Fort Ord first."*
+- **The fog:** *"…it was so foggy I couldn't find my direction; I lost the way… you couldn't see 50 yards ahead of you."*
+
+The fog story **gives the "Beacon" its strongest local meaning.** A beacon helps you find your way when you can't see where you're going, both literally and as a picture of the path toward integration.
+
+**Range commands**, still to be recorded:
+> "READY ON THE LEFT?" / "READY ON THE LEFT!" … "READY ON THE RIGHT?" … "READY ON THE FIRING LINE?"
+
+This is a call-and-response in which the whole line must answer before anything happens. It could become an audio or text element about collective readiness.
+
+**Archival imagery** (almost all marked "R&R Needed," meaning rights and reproduction permission hasn't been cleared yet):
+- the Double V logo from the *Pittsburgh Courier*, 1942
+- a NARA (National Archives) photo of the EO 9981 document
+- Fort Ord yearbooks, 1952–1970, CSU Monterey Bay Digital Commons
+- an **"Armored Amphibs" panorama cover, July 6, 1945** (DLI Chamberlin Library). **This is the best lead on the Saltwater Cowboys.**
+- Hendrix at Fort Ord, 1961
+- photos of Helen Rucker and Ruthie Watts, 2023 ("Seaside Stars," City of Seaside)
+- Stilwell Hall's **murals**: ocean life in the Tap Room, and Merlin Hardy's early-California mural in the Ladies' Lounge, about 1942
+- **the original Stilwell Hall bar**, a physical object at DLI
+
+**Implication:** any archival image, text or likeness cast or etched into the sculpture goes through this same R&R and payment process (the checklist has "Registration" and "R&R approved" payment tabs). Build the clearance time into the July 2027 schedule.
+
+**Errors in the checklist to flag to the curator:**
+- The **Buffalo Soldier photo is of Troop E at the Presidio of *San Francisco*,** not Monterey.
+- The **caption for Ruthie Watts's photo repeats Helen Rucker's bio** (copy-paste error).
+- Several cells show `#VALUE!` errors.
+
+### What the site visit confirms
+
+| Item | What you photographed | Effect on the brief |
+|---|---|---|
+| **Stilwell Hall is gone** | Welcome kiosk: "you're standing on what's left of the parking lot for Stilwell Hall… Coastal erosion forced the demolition of Stilwell Hall in 2003." The 2007 bluff edge is marked. | **Confirmed.** The bluff is retreating fast. Treat setback from the bluff as a hard constraint. |
+| **Park facts** | Opened 2009 (joined State Parks in 2007 after Superfund cleanup). About 1,000 acres and 4 miles of beach. Transferred under the Federal Lands to Parks Program. | |
+| **Munitions and contamination** | Panel: the land came with **15 firing ranges, 12 ammunition bunkers, a sewage plant and more than 100 abandoned buildings.** **More than 700,000 lbs of spent ammunition** were removed and lead-contaminated soil was trucked away. | **Confirmed.** Any foundation needs clearance records for its exact location. |
+| **Protected species** | "AREA CLOSED" signs: **Smith's blue butterfly** and **sand gilia**. "Stay on trails and do not enter the dunes." | **Confirmed endangered species.** The site must avoid their habitat, and construction access is limited. Snowy plover is still unconfirmed. |
+| **Ice plant** | It was planted by the Army to hold the dunes in place and is now invasive. Removal is ongoing. | The red and green ice-plant carpet in your photos may not last. Don't design around it. |
+| **Existing audio tour** | OnCell posts: *Dial 831-998-9458*, stops 203, 204, 210, 213. | **The sculpture can join this network as a new stop**, carrying Willie B. Smith's voice and veterans' recordings from the co-design assemblies, with no electronics on the artwork itself. |
+| **Existing design language** | Low gray-steel wayside frames (2007); redwood kiosks with shingle roofs; white wood range buildings with green roofs; **blue-gray board-formed concrete bunkers** with steel blast doors. | Gives a palette and a vocabulary. The sculpture can relate to the bunkers and range tower (military geometry, board-formed texture) and still stand apart from the signage. |
+| **Firing Range 8** | "Largest and most heavily used" beach range. A *Known Distance* range: fixed, measured distance to the target, supervised from a tower. Used from WWII through the Gulf War. Quote from Bertram L. Brent (basic training, 1954). | The range tower and the measured grid are strong formal references. |
+| **The bunkers** | Earth-covered, arched concrete vaults. Inside: park storage, including **whale bones and baleen**. Graffiti, including *"We are the dreamers of D…"*. An eye drawn on a blast door. The group tour went inside. | A bunker is **station 7 (Seaside)**. The arched vault and the blast door that opens onto bright light are strong images for "Integrated Horizons": a dark interior opening to the sea. Graffiti here means **you need anti-graffiti coatings.** |
+| **Weather** | Overcast and fog in almost every photo. | A beacon has to read in **flat gray light and fog.** Polished brass reflects little under overcast skies, so consider form, silhouette, sound, or low shielded light. |
+| **Regional precedent** | A painted mural of Chinese fishermen in a boat on a sea wall, apparently on the Cannery Row side of the bay, looking across toward the dunes. | Local tradition of narrative murals on concrete. It also shows how a painted surface weathers. |
+
+### Revised design implications
+- **The "Beacon" now has a site-specific story:** fog, finding the way, and Willie B. Smith lost at 50 yards. Possible forms:
+  - a **daymark** (a landmark shape that reads in fog by silhouette alone)
+  - a **foghorn-style sound beacon** carrying the range call-and-response or oral-history voices, if noise rules allow near a campground
+  - a **low, shielded, downward glow** that protects dark skies and the butterfly habitat
+- **"Ready on the left / right / firing line"** offers a structure in which everyone has to answer: a rhetorical image of integration.
+- **The July 26 and July 31, 1948 pairing** offers a two-faced composition.
+- **Materials should relate to what's already there:** board-formed concrete, blast-door steel, range-tower geometry. Use marine bronze or brass and 316 stainless to set the honorees apart.
+
+---
+
 ## 1. The project in one paragraph
 
 Fort Ord Dunes State Park sits on the coastal dunes of the former Fort Ord Army base on Monterey Bay. About 1.5 million soldiers trained there between its founding and its closure in 1994. The interpretation plan centers the story of **African Americans in the military and the Black community they built next door in Seaside.** The story runs from segregated units and the WWII "Double Victory" campaign, through Truman's 1948 desegregation order and the Korean and Vietnam Wars, to Seaside's rise as a city where Black veterans and military spouses held real civic power decades before most of America allowed it. The paper sums up the arc: the military became "the first institution in society to force integration," and Seaside mirrored the integrated base next door.
