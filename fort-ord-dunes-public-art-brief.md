@@ -237,37 +237,56 @@ These are not recommendations.
 - **Seven families to a city.** Niblett's "seven Black families" in 1939 growing into a city governed by its Black residents. A growth or accumulation form.
 
 ---
+---
 
-## 10. Concept direction: a gateway, or a small space of repose for a few people
+## 10. Concept direction: an interpretive gateway or space of repose
 
-The idea is a threshold or shelter for about 2–6 people at a time, not a monument you only look at. That suits the material well. Fort Ord was a place of mass movement, with 1.5 million people passing through. A space for a few people reverses that: the people being honored had their own small rooms of reckoning and companionship, such as the Fremont Inn, the base pool, and Stilwell Hall.
+**Direction (from the artist):** more interpretive, less literal. A gateway or a quiet place for a few people at a time. The piece doesn't spell out the history. It lets people *feel* its structure: being exposed and then sheltered, kept apart and then brought together, unable to see and then given a clear view of the horizon. The names, dates and quotes go elsewhere (see the last subsection).
 
-### A. The Double V (two walls, one horizon)
-- **Form:** two low walls leaning outward in a **V**. They meet at a narrow point and open toward the sea. A bench runs along the inside.
-- **The two faces:**
-  - The **seaward face** honors *victory abroad*: the Buffalo Soldiers and the Saltwater Cowboys.
-  - The **inland face**, toward Seaside, honors *victory at home*: EO 9981, Helen Rucker, Ruthie Watts, and the civic pioneers.
-- **The apex:** a vertical **slot** where the walls meet frames a sliver of horizon. Seen through it, sea and land read as a single line. That is the "Integrated Horizon."
-- **Dates:** "July 26, 1948" and "July 31, 1948" could sit on opposite walls, so visitors can't read both at once.
-- **Shelter:** the V can block the prevailing northwest wind.
+### Principles
+1. **Use the site's own forces as the medium:** fog, wind, low gray light, the sea horizon, sand.
+2. **The body tells the story.** Sitting, crossing, stepping down and looking up each carry the meaning, so nothing needs to be read.
+3. **Few at a time.** A place that was built to process people in large numbers gets a place built for two to six.
+4. **Two conditions, one experience** stands in for the "Double V." Inside and outside, sheltered and exposed, are felt instead of labeled.
+5. **The beacon guides more than it shines.** It's an orientation, an alignment, a line to find your way by in fog.
 
-### B. The Vault (bunker turned inside out)
-- **Form:** a short, half-open **arched shell** that echoes the ammunition bunkers. Board-formed concrete outside, a warm bronze or brass lining inside. Open at both ends, so visitors pass from shade into bright light, like the bunker door in your photos.
-- **Inside:** names, quotes, or Willie B. Smith's voice through the park's dial-in audio tour (no electronics on the piece).
-- **Meaning:** a structure built to store munitions becomes a room for rest and remembrance.
+### Concepts
 
-### C. The Daymark (a circle around a light)
-- **Form:** a small **ring of 4 seats**, one for each honoree, around a central vertical **daymark** shaped to read in fog by silhouette. The top could be brass to catch light, or a low, shielded glow.
-- **Meaning:** it answers the fog story ("you couldn't see 50 yards ahead") and the range call "Ready on the left… Ready on the right." Each seat faces outward and "answers" from its own direction.
+**1. Horizon Room**
+- **Form:** a low, curved enclosure with a bench inside. The top of the wall is set so that, **seated, it lines up exactly with the sea horizon.**
+- **Experience:** standing, you see dunes, the old base and the road, which is the divided world. Sitting down with others, the wall and the horizon become **one unbroken line**, with only sea and sky above it.
+- **Meaning:** integration is something you *arrive at together*, at rest, not something you're told.
+- **Material:** a thin brass or bronze cap on the wall's edge draws that line. In fog the horizon disappears and only the brass line remains, a beacon that holds steady when visibility goes.
 
-### D. The Gate Pass (walk-through threshold)
-- **Form:** a pair of **gate posts or frames** to walk between, like the base gate, with a short bench beyond.
-- **Inscriptions:** the inside faces carry the contrast between base and town (Pearl Carey: *"It made me determined to live where I wanted to"*; Carl Williams: *"Wait a minute, White people are swimming!"*).
-- **Meaning:** visitors physically cross the line the story turns on.
+**2. Fog Gate**
+- **Form:** a threshold made of **closely spaced vertical fins** to walk through.
+- **Experience:** seen at an angle, the gate reads as a solid wall. Head-on it opens and you see straight through. **What you see depends on where you stand.**
+- **Meaning:** this stands in for being sorted by rank or by race, for being seen or not seen, without naming either.
+- **Responds to the weather:** wind passing through the fins makes a low **tone with no electronics** (an aeolian hum). In fog the fins bead with moisture and drip. Inside faces of brass glow warm against the cold stainless outside.
 
-### Practical notes for any of these
-- **Site it on ground that's already paved or disturbed.** The old roads and parking lots in your photos keep the piece out of the protected dunes (Smith's blue butterfly, sand gilia) and reduce munitions-clearance problems.
-- **Wind and sand:** shield against the northwest wind. Leave the ends open so sand blows through instead of piling up. Raise seats slightly above grade.
-- **Comfort:** bronze and stainless get cold and wet in fog. Seat on concrete or a dense hardwood, or put thermally broken bronze caps on the seats.
-- **Access and safety:** wheelchair turning space and a companion seat. Keep it open enough to see into from the campground, with no hidden corners.
-- **Orientation:** the sea to the west (sunset) and Seaside to the south and southeast give the piece two meaningful axes.
+**3. The Hollow**
+- **Form:** a shallow, **bermed bowl** set into ground that's already disturbed, like the earth-covered bunkers made gentle. A few steps down to a ring of seats.
+- **Experience:** down inside, the **wind drops and the noise falls away**, and you see only sky. Climbing back out, the sea comes back into view.
+- **Meaning:** descending into shelter and rising back to the open, the way the bunker tour moved from the dark vault out to the bright door.
+- **Beacon:** a single **bronze ring** at the rim catches whatever light there is and reads from a distance as a mark on the dunes.
+
+**4. The Alignment**
+- **Form:** one tall, narrow **vertical slot** (or two leaning planes forming a "V") placed so that the **setting sun passes through it on a chosen date.**
+- **Date:** possibly late July, the week of EO 9981 (July 26) and the mayors' telegram (July 31). Or a date the veterans choose in the co-design assemblies.
+- **Experience:** on most days it's a quiet frame on the horizon. **Once a year it lights up**, and the date becomes an event people gather for, not an inscription.
+- **Needs:** a solar-angle survey of the actual site. In late July the sun sets north of west, which may fall over the water here. Fog will hide some years, and that uncertainty can be part of the piece.
+
+**Combining them:** 1 and 4 combine naturally. A Horizon Room with one slot in its wall aligned to the sunset works as a space of repose most days and a gathering beacon once a year.
+
+### Where the specific history goes instead
+- **The park's dial-in audio tour** (831-998-9458): add a new stop with Willie B. Smith's fog story, the range call-and-response, and veterans' voices from the assemblies.
+- **The co-design assemblies:** veterans choose the alignment date, the words (if any), and the sound.
+- **One small, discreet marker** at the approach with the title, the four honorees and an audio stop number, kept separate from the artwork.
+- **Stations 1, 3, 4 and 7** of the interpretation route carry the documentary history.
+
+### Practical notes (unchanged)
+- Site it on **existing pavement or disturbed ground**, away from the protected dunes (Smith's blue butterfly, sand gilia) and well back from the eroding bluff.
+- Shield from the northwest wind. Let sand blow through and not collect.
+- Seats should be warm to the touch: concrete or dense hardwood, not bare metal.
+- Wheelchair access with a companion seat. The space should be visible from the campground.
+- Use marine bronze or naval brass and 316 stainless, kept electrically separated from each other. Add an anti-graffiti coating.
