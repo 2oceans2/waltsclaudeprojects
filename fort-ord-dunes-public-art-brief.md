@@ -235,3 +235,39 @@ These are not recommendations.
 - **Stilwell Hall remembered.** An outline, footprint or reconstructed fragment of the lost Soldier Club as a gathering place.
 - **The neon sign and the corner.** Harcourt & Fremont (the Fremont Inn, Victory Temple's "Jesus Saves") as a symbol of the community built in the sand.
 - **Seven families to a city.** Niblett's "seven Black families" in 1939 growing into a city governed by its Black residents. A growth or accumulation form.
+
+---
+
+## 10. Concept direction: a gateway, or a small space of repose for a few people
+
+The idea is a threshold or shelter for about 2–6 people at a time, not a monument you only look at. That suits the material well. Fort Ord was a place of mass movement, with 1.5 million people passing through. A space for a few people reverses that: the people being honored had their own small rooms of reckoning and companionship, such as the Fremont Inn, the base pool, and Stilwell Hall.
+
+### A. The Double V (two walls, one horizon)
+- **Form:** two low walls leaning outward in a **V**. They meet at a narrow point and open toward the sea. A bench runs along the inside.
+- **The two faces:**
+  - The **seaward face** honors *victory abroad*: the Buffalo Soldiers and the Saltwater Cowboys.
+  - The **inland face**, toward Seaside, honors *victory at home*: EO 9981, Helen Rucker, Ruthie Watts, and the civic pioneers.
+- **The apex:** a vertical **slot** where the walls meet frames a sliver of horizon. Seen through it, sea and land read as a single line. That is the "Integrated Horizon."
+- **Dates:** "July 26, 1948" and "July 31, 1948" could sit on opposite walls, so visitors can't read both at once.
+- **Shelter:** the V can block the prevailing northwest wind.
+
+### B. The Vault (bunker turned inside out)
+- **Form:** a short, half-open **arched shell** that echoes the ammunition bunkers. Board-formed concrete outside, a warm bronze or brass lining inside. Open at both ends, so visitors pass from shade into bright light, like the bunker door in your photos.
+- **Inside:** names, quotes, or Willie B. Smith's voice through the park's dial-in audio tour (no electronics on the piece).
+- **Meaning:** a structure built to store munitions becomes a room for rest and remembrance.
+
+### C. The Daymark (a circle around a light)
+- **Form:** a small **ring of 4 seats**, one for each honoree, around a central vertical **daymark** shaped to read in fog by silhouette. The top could be brass to catch light, or a low, shielded glow.
+- **Meaning:** it answers the fog story ("you couldn't see 50 yards ahead") and the range call "Ready on the left… Ready on the right." Each seat faces outward and "answers" from its own direction.
+
+### D. The Gate Pass (walk-through threshold)
+- **Form:** a pair of **gate posts or frames** to walk between, like the base gate, with a short bench beyond.
+- **Inscriptions:** the inside faces carry the contrast between base and town (Pearl Carey: *"It made me determined to live where I wanted to"*; Carl Williams: *"Wait a minute, White people are swimming!"*).
+- **Meaning:** visitors physically cross the line the story turns on.
+
+### Practical notes for any of these
+- **Site it on ground that's already paved or disturbed.** The old roads and parking lots in your photos keep the piece out of the protected dunes (Smith's blue butterfly, sand gilia) and reduce munitions-clearance problems.
+- **Wind and sand:** shield against the northwest wind. Leave the ends open so sand blows through instead of piling up. Raise seats slightly above grade.
+- **Comfort:** bronze and stainless get cold and wet in fog. Seat on concrete or a dense hardwood, or put thermally broken bronze caps on the seats.
+- **Access and safety:** wheelchair turning space and a companion seat. Keep it open enough to see into from the campground, with no hidden corners.
+- **Orientation:** the sea to the west (sunset) and Seaside to the south and southeast give the piece two meaningful axes.
