@@ -275,6 +275,8 @@ These are not recommendations.
 - **Experience:** on most days it's a quiet frame on the horizon. **Once a year it lights up**, and the date becomes an event people gather for, not an inscription.
 - **Needs:** a solar-angle survey of the actual site. In late July the sun sets north of west, which may fall over the water here. Fog will hide some years, and that uncertainty can be part of the piece.
 
+> **Selected for development: Horizon Room.** See `fort-ord-horizon-room/horizon-room-development.md` and the plan and section in `fort-ord-horizon-room/horizon-room-plan-section.svg`. In development, the Alignment becomes a bronze notch in the horizon line instead of a slot (the sun sets *on* the line), and the new DLI and Seaside archive material is integrated there.
+
 **Combining them:** 1 and 4 combine naturally. A Horizon Room with one slot in its wall aligned to the sunset works as a space of repose most days and a gathering beacon once a year.
 
 ### Where the specific history goes instead
