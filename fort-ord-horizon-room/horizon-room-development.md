@@ -59,10 +59,10 @@ None of this archive imagery needs to appear on the artwork. It shapes the room'
 |---|---|---|
 | Dip of the sea horizon below eye level from 10–40 m elevation | 0.10–0.20° | At 4–5 m from the eye, this is under 2 cm. A **level** wall top at seated eye height reads as the horizon itself. |
 | Distance to the sea horizon from 10–40 m | 11–23 km | The horizon is well inside the open-ocean window (below). |
-| Seated eye height: bench | ≈1.10–1.30 m (seat 0.40–0.50 m) | Bench users and most wheelchair users share **one line**. |
+| Seated eye height: bench | ≈1.10–1.30 m (seat 0.43–0.50 m) | Bench users and most wheelchair users share **one line**. |
 | Seated eye height: wheelchair | ≈1.10–1.30 m | |
 | Standing eye height | ≈1.55–1.75 m | Standing, you see over the wall to dunes, shore and land. Seated, you see only sea and sky. |
-| Effect of a 5 cm eye-height difference at 4 m | 0.7° (the sun is 0.5° across) | Small, but visible. **Three seat heights** (0.40 / 0.45 / 0.50 m) let different bodies find the line. |
+| Effect of a 5 cm eye-height difference at 4 m | 0.7° (the sun is 0.5° across) | Small, but visible. **Three seat heights** (0.43 / 0.45 / 0.50 m) let different bodies find the line. |
 | Effect of a 10 cm eye-height difference at 4 m | 1.4° | Children see the wall top slightly above the horizon and adults slightly below. That's fine: the line is something you *find*, not a fixed condition. |
 
 **Starting dimensions** (see the SVG):
@@ -213,3 +213,21 @@ The small approach marker carries:
 4. Full-size plywood mock-up on the chosen site; assembly session at sunset.
 5. Design development: structural, bronze cap detail, bench, drainage, sand management.
 6. Permits (Coastal Commission, State Parks review) in parallel with fabrication bids. Allow 6–8 months for bronze casting and fabrication to meet July 2027.
+
+---
+
+## 12. Update: steel frame (3D model)
+
+The artist moved the structure from concrete to **duplex stainless steel**, for salt air, earthquakes and wind, and so the structure *frames* the ocean instead of partly blocking it. The 3D model is at https://claude.ai/artifact/4oDWH3RgSMATLv47c71pEG.
+
+**Structure and seating**
+- **Seaward frame:** seven slender posts carry a level stainless channel rail. The cast bronze horizon line sits on the rail, top at +1.20 m, with the sunset notch.
+  - Each bronze segment is held by studs from below with tamper-resistant nuts.
+  - An overhead beam at ≈2.5–2.6 m closes the frame. Its top is rounded to discourage climbing.
+- **Inland screen:** edge-on stainless flat bars at ≈78 mm clear, below the 89 mm head-entrapment range, on an anchored base rail.
+- **Bench:** seats at 0.43 / 0.45 / 0.50 m. The middle and high segments have back and arm support (≤0.9 m), and every leg sits on an anchored base plate.
+- **Threshold:** a bronze threshold with grooves, patinated and never waxed.
+
+**Trade-off:** the frame is open below the rail, so a seated visitor sees dunes as well as sea under the line. A perforated or slatted stainless panel below the rail would bring back the "only sea and sky" view while still letting wind through.
+
+**Open items:** a structural engineer must size the posts, beam and footings, the bench and screen frames, and the bronze studs (including earthquake sliding). The 0.50 m seat is above the usual 0.43–0.485 m outdoor bench range. Keep the pad back from any drop over 760 mm, or add a guard.
