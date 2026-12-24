@@ -63,7 +63,27 @@ Each mast has a small bronze plate below the horizon line. It carries the sail's
 
 The veterans could follow the data through the co-design assemblies.
 
-## 5. Open items
+## 5. Safety and heat revisions (Dec 24)
+
+A design-stage safety review and a surface-temperature study for Monterey/Marina led to these changes. Each is *meant to* lower a hazard; none has been verified by an engineer.
+
+**Safety**
+- **Canopy blades:** channels deepened from 18 mm to 30 mm. A bent "shore purlin" now follows the bay-shaped back edge about 95 mm in, so no blade overhangs its support by more than about 150 mm. The gutter's back wall carries the blade fronts. The aim is for a blade to carry a 1.33 kN point load.
+- **Horizon line:** a new rounded lower bar at 600–640 mm, so a long cane meets the line's span (CBC 11B-307.4 asks 685 mm or lower). The bronze top is now fully crowned (about R65), with no flat ledge. The sunset notch is a smooth R85 dip, its floor still at 1185 mm.
+- **Gutter spout:** the free-hanging spout is replaced by a downpipe strapped to the speaker sail's mast. It ends 150 mm above the basin rim.
+- **Harps:** 12 mm round-edged guide blades replace the 40 mm flat bars, and the sill has a 45° ridge, so neither offers a foothold. Strings are solid 316 spring-temper wire, not wire rope, with twice-yearly inspection.
+- **Bench:** arm posts are now 40×60×5 box section (were 12 mm flat bar). Legs run back and weld to the backrest uprights.
+- **Canopy masts:** 10 mm wall (was 6), with a 400×400×30 plate on M24 anchors, for about 11 kN·m per mast in uplift at the ASCE 7 coastal speed (about 42.5 m/s, exposure D; hand estimate).
+- **Drainage:** every hollow mast drains to a sleeve through the slab and into a gravel drain, never into the grout.
+- **Basin:** cast in two bolted halves so it can be fitted around the finished mast. Weep holes keep the water moving rather than standing. A cast "not for drinking" legend goes on the rim.
+
+**Heat**
+- **Southwest shade wing:** canopy blades continue forward over the left (SW) two-thirds, tipped up 14° so they drain back into the gutter. It shades the seats from about 1–4 pm summer sun and stays above eye level, so the sea window stays open. Later-afternoon sun comes from inside the view itself, and is left unshaded on purpose.
+- **Seats:** five slats with 10 mm gaps, so they dry and cool faster. Ipe is oiled once, then left to weather silver-gray. Backrests and armrests (already wood) weather the same way.
+- **Bronze:** the horizon line, basin and threshold take a medium golden patina instead of dark brown. The threshold is narrowed from 120 to 90 mm.
+- **Before fabrication:** set out 300 mm sample panels of each finish on site and read them with an infrared thermometer on a warm afternoon. Keep touch surfaces under about 50 °C.
+
+## 6. Open items
 
 - Structural engineering: masts, sails, canopy uplift, harps, footings, seismic.
 - Electrical engineering: lightning protection conductors and earth electrode.
