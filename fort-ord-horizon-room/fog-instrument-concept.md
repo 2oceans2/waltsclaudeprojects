@@ -97,3 +97,42 @@ Sources:
 - [Fernandez et al. 2018, fog mesh comparisons (USGS)](https://pubs.usgs.gov/publication/70194569)
 - [CSUMB fog collection project](https://csumb.edu/fernandezlab/fog-collection-project)
 - [NOAA Monterey Bay climate](https://montereybay.noaa.gov/sitechar/clim2.html)
+
+## Wind-load estimate (December 2026)
+
+Rough figures for the engineer to check. They are not a structural design.
+
+- **Design gust:** the ASCE 7 coastal value for California, 42.5 m/s (a 3-second gust), with exposure D (open water upwind). Height factor Kz = 1.03, Kd = 0.85, gust factor G = 0.85. This gives a velocity pressure of about 0.97 kPa and a design pressure of about 0.82 kPa. The topographic factor is taken as Kzt = 1.0. A site on or near a dune crest could raise the load by 20–50%, so the survey has to settle this.
+- **Sails:** treated as if they were solid, because wet or salt-crusted mesh can fill in. Force coefficient Cf = 1.8 on the whole sail area. The tallest sail (3.9 m) takes about 2.24 kN, and its mast about 0.35 kN.
+- **Canopy:** treated as solid, ignoring its roughly 40% open area. Net uplift coefficient 1.2 everywhere, which is about 0.99 kPa. That is roughly 9.6 kN on the main canopy and 1.35 kN on the shade wing. Mast A carries the larger share: about 6.3 kN of uplift and a base moment of about 12 kN·m.
+- **Harps:** about 1.07 kN on the taller harp, counting posts, head, strings, sill and guides.
+
+Passing criteria: a safety factor of at least 1.5 against yield at the design gust, with 15% taken off the strength for the welds. Top deflection at most height/50 at service wind (0.6 × design pressure).
+
+| Member | Method | Safety factor | Deflection at the design gust (limit) |
+|---|---|---|---|
+| Tallest sail mast, 88.9 × 7.62 mm on a 30 mm plate | stress test | 1.60 | 86 mm (130) |
+| Canopy mast A, 114.3 × 10 mm on a 40 mm plate | stress test | 1.72 | 48 mm (89) |
+| Taller harp frame, without strings | stress test on a copy | 8.8 | 11 mm (120) |
+| Harp string, 3 mm | hand estimate | about 4 | about 12 mm between guides |
+| Canopy rafter, 90 × 100 × 6 box | hand estimate | about 2.6 | — |
+| Canopy socket, 140 × 10 | hand estimate | about 3.9 | — |
+
+All are estimated passes. None is proof that the part holds.
+
+Design changes made because of this check:
+
+- The sail mast wall went from 5 mm to 7.62 mm (Schedule 80). The first test of the original mast gave a safety factor of 0.79.
+- Sail base plates went from 20 mm to 30 mm. Canopy mast plates went from 30 mm to 40 mm. The paving pockets were deepened to match.
+- Each mast foot gets a 12 mm weld fillet.
+- Welded collars were added where the sail frame joins the mast.
+- The lightning lugs were moved off the masts into a tapped M12 hole under each base plate. The lugs had been concentrating stress.
+
+Still open, and outside what these tests can show:
+
+- Vortex shedding and lock-in vibration of the slender masts and the strings.
+- Fatigue at the mast-foot welds.
+- Anchor and concrete breakout.
+- Bolt bearing in the canopy sockets.
+- Gust dynamics.
+- The dune topographic factor.
