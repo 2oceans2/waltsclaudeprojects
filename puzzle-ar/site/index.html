@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Roaring Twenties alive</title>
+<meta name="claude:search" content="An augmented reality companion for a 1000 piece Roaring Twenties New York detective jigsaw. Close each of the 21 cases by tapping where the culprit is, and that part of the illustrated city lights up: buildings rise like a pop-up book, cars, boats and planes move. Works on a flat map, a live camera or a photo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Patrick+Hand&display=swap">
+<style>
+:root{--night:#1d0a2b;--plum:#341a47;--sun:#f6cd14;--paper:#fbf6e6;--red:#d9231f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--paper);color-scheme:dark;font:17px/1.35 "Patrick Hand",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button,label.btn{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{background:var(--sun);color:var(--night);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 16px}
+h1{font:400 26px/1 Anton,Impact,sans-serif;margin:0;flex:1 1 auto}
+#count{font:400 20px/1 Anton,Impact,sans-serif}
+nav{display:flex;gap:4px;background:var(--night);border-radius:8px;padding:3px}
+nav button,nav label{color:var(--paper);border-radius:6px;padding:0 14px;min-height:40px;display:flex;align-items:center}
+nav [aria-pressed=true]{background:var(--paper);color:var(--night)}
+nav label:focus-within{outline:3px solid #fff}
+nav input{position:absolute;opacity:0;width:1px;height:1px}
+#stage{flex:1;position:relative;overflow:hidden;touch-action:none;background:#120619}
+#stage canvas,#stage video{position:absolute}
+#gl{inset:0;width:100%;height:100%}
+#say{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:var(--paper);color:var(--night);padding:8px 16px;border-radius:8px;text-align:center}
+#say:empty{display:none}
+#stamp{position:absolute;left:50%;top:20%;font:400 clamp(28px,5vw,50px)/1 Anton,Impact,sans-serif;color:var(--red);border:6px solid;padding:10px 20px;background:var(--paper);border-radius:8px;white-space:nowrap;transform:translate(-50%,-50%) rotate(-8deg);opacity:0;pointer-events:none}
+#stamp.on{animation:st 1.7s}
+@keyframes st{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(2.4)}14%,70%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}100%{opacity:0}}
+#tools{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+#tools button{background:var(--night);padding:0 14px;border-radius:8px}
+#tools [aria-pressed=true]{background:var(--sun);color:var(--night)}
+#act{background:var(--paper);color:var(--night);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+#act[hidden]{display:none}
+#act div{flex:1 1 230px}#act b{font:400 20px/1.1 Anton,Impact,sans-serif;display:block}
+#act button{padding:0 16px;border-radius:8px;border:2px solid var(--night)}
+#act #go{background:var(--red);border-color:var(--red);color:#fff}
+#act #go:disabled{opacity:.4;cursor:default}
+#rail{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 14px;scroll-padding:16px;flex:none}
+#rail button{flex:0 0 132px;height:92px;background:var(--plum);border-radius:8px;text-align:left;padding:8px 10px;display:flex;flex-direction:column;line-height:1.1}
+#rail b{font:400 17px/1.2 Anton,Impact,sans-serif;color:var(--sun)}
+#rail .done{background:var(--sun);color:var(--night)}#rail .done b{color:var(--red)}
+#rail [aria-pressed=true]{background:var(--paper);color:var(--night)}#rail [aria-pressed=true] b{color:var(--night)}
+@media(max-width:560px){h1{font-size:21px}nav{flex:1 1 100%}nav>*{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#stamp.on{animation-timing-function:steps(1)}}
+</style></head><body>
+<header><h1>Roaring Twenties alive</h1><span id="count">0 of 21 closed</span>
+<nav aria-label="View"><button id="mMap" aria-pressed="true">Map</button><button id="mCam" aria-pressed="false">Live camera</button><label id="mPic"><input id="pic" type="file" accept="image/*">Use a photo</label></nav></header>
+<main id="stage"><canvas id="gl"></canvas><p id="say" role="status" style="margin:0">Unfolding the city</p><div id="stamp" aria-hidden="true"></div>
+<div id="tools"><button id="all" aria-pressed="false">Preview all 21</button></div></main>
+<section id="act" hidden><div><b id="aT"></b><span id="aD"></span></div><button id="go">Close case</button><button id="no">Cancel</button></section>
+<div id="rail" aria-label="Cases"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.150.1/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>

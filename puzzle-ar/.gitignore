@@ -1,0 +1,6 @@
+# Artwork belongs to Quokka: never commit it to this public repo.
+site/assets/
+*.jpg
+*.png
+*.webp
+*.mind
