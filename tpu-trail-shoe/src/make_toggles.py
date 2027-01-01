@@ -7,7 +7,7 @@ end : a bell that hides the knot tying the two cord ends together.
   python make_toggles.py OUTDIR [--cord 3.0]
 """
 import argparse, os
-import numpy as np, trimesh
+import numpy as np, trimesh, manifold3d as M
 from skimage.measure import marching_cubes
 
 def smax(a, b, k):
@@ -20,7 +20,8 @@ def mesh(fn, half, h, res=.15):
     v, f, _, _ = marching_cubes(F.astype(np.float32), 0, spacing=(res,) * 3)
     m = trimesh.Trimesh(v + [a[0] for a in ax], f[:, ::-1])
     if m.volume < 0: m.invert()
-    return m
+    q = M.Manifold(M.Mesh(m.vertices.astype(np.float32), m.faces.astype(np.uint32))).simplify(.008).to_mesh()
+    return trimesh.Trimesh(q.vert_properties[:, :3], q.tri_verts)
 
 def lock(hole, dots, L=25., W=15., H=9.):
     def fn(x, y, z):
